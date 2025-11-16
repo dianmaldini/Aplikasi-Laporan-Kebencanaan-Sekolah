@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaporBang - Lapor Bencana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        .info-box {
+            font-size: 14px;
+            color: #31708f; /* Warna teks biru tua */
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #d9edf7; /* Latar biru muda */
+            border: 1px solid #bce8f1; /* Border biru */
+            border-radius: 6px;
+        }
+        .info-box .waktu {
+            font-weight: 500;
+            display: block;
+            color: #2c6681;
+        }
+        .info-box .pesan {
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="info-box">
+            <span id="jam-realtime" class="waktu">Memuat...</span>
+            <span class="pesan">Selamat datang di aplikasi LaporBang, silakan kirimkan pelaporan kebencanaan untuk menghubungi Tim Reaksi Cepat.</span>
+        </div>
+
+        <img src="{{ url_for('static', filename='logo_bpbd.png') }}" alt="Logo BPBD" class="logo-img">
+        
+        <h1>Formulir Laporan Bencana Sekolah</h1>
+        <a href="/daftar">Lihat Daftar Laporan</a>
+        <hr style="border:0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <form action="/lapor" method="POST">
+            <label for="lokasi">Lokasi Kejadian:</label>
+            <input type="text" id="lokasi" name="lokasi" required>
+            
+            <label for="jenis">Jenis Risiko:</label>
+            <select id="jenis" name="jenis">
+                <option value="struktural">Struktural (cth: dinding retak)</option>
+                <option value="kebakaran">Risiko Kebakaran (cth: korsleting)</option>
+                <option value="banjir">Risiko Banjir</option>
+                <option value="lainnya">Lainnya</option>
+            </select>
+            
+            <label for="deskripsi">Deskripsi Singkat:</label>
+            <textarea id="deskripsi" name="deskripsi" rows="4"></textarea>
+            
+            <input type="submit" value="Kirim Laporan">
+        </form>
+    </div>
+
+    <script>
+        function updateJamRealtime() {
+            const now = new Date();
+            
+            const optionsTanggal = { 
+                weekday: 'long', 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            };
+            const tanggal = now.toLocaleDateString('id-ID', optionsTanggal);
+            
+            const optionsWaktu = { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit', 
+                hour12: false, 
+                timeZone: 'Asia/Jakarta' 
+            };
+            const waktu = now.toLocaleTimeString('id-ID', optionsWaktu);
+
+            // Hanya perbarui bagian jam
+            document.getElementById('jam-realtime').innerHTML = tanggal + " - " + waktu + " WIB";
+        }
+        updateJamRealtime();
+        setInterval(updateJamRealtime, 1000);
+    </script>
+</body>
+</html>

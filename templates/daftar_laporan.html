@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Laporan Bencana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        /* Tombol Hapus (Merah) */
+        .btn-hapus {
+            background-color: #dc3545; /* Merah */
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 14px; /* Menyamakan ukuran font */
+        }
+        .btn-hapus:hover {
+            background-color: #c82333;
+        }
+        
+        /* Tombol Edit (Biru) */
+        .btn-edit {
+            background-color: #007bff; /* Biru */
+            color: white; /* Teks putih */
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .btn-edit:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daftar Laporan Masuk</h1>
+        <a href="/">Kembali ke Formulir Laporan</a>
+        <hr>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Lokasi</th>
+                    <th>Jenis Risiko</th>
+                    <th>Deskripsi</th>
+                    <th>Tindakan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for laporan in daftar_laporan %}
+                <tr>
+                    <td>{{ laporan[1] }}</td>
+                    <td>{{ laporan[2] }}</td>
+                    <td>{{ laporan[3] }}</td>
+                    <td>
+                        <a href="/edit/{{ laporan[0] }}" class="btn-edit">Edit</a>
+                        
+                        <form action="/hapus" method="POST" style="margin:0; display:inline-block;">
+                            <input type="hidden" name="timestamp" value="{{ laporan[0] }}">
+                            <input type="submit" value="Hapus" class="btn-hapus">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
